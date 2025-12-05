@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>For My Love — Teddy Hug Added</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather:ital,wght@0,300;0,700;1,300&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: linear-gradient(180deg,#fff5ff,#fffefc);
+  --paper:#fffaf7;
+  --ink:#261a33;
+  --accent:#7b4bd6;
+  --accent-2:#ffd37a;
+  --muted:#7b6f78;
+  --hair1:#ffd27a;
+  --hair2:#ffb36b;
+  --shadow:rgba(18,12,22,0.08);
+  --radius:16px;
+  --hand:'Great Vibes', cursive;
+  --serif:'Merriweather', serif;
+  --sans:'Inter',sans-serif;
+}
+
+/* Basic layout (kept compact) */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:36px auto;padding:20px; display:flex; gap:24px; align-items:flex-start; justify-content:center}
+.stage{position:relative; width:100%; max-width:920px; height:640px; display:flex; align-items:center; justify-content:center}
+.envelope{ width:98%; height:600px; border-radius:18px; background:linear-gradient(180deg,#fff,#fff8fb); box-shadow:0 40px 90px var(--shadow); position:relative; perspective:1400px; overflow:visible; border:1px solid rgba(0,0,0,0.04); }
+.flap{ position:absolute; left:0; right:0; top:0; height:48%; transform-origin: top center; backface-visibility:hidden; background: linear-gradient(180deg,#fff7fb,#fff0f6); clip-path: polygon(0 0, 50% 100%, 100% 0); z-index:72; display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px; box-shadow:0 26px 48px rgba(0,0,0,0.06); transition: transform .76s cubic-bezier(.2,.9,.2,1) }
+.body{ position:absolute; left:5%; right:5%; top:14%; bottom:6%; background:linear-gradient(180deg,var(--paper),#fff9f6); border-radius:14px; box-shadow:0 18px 46px rgba(0,0,0,0.05); padding:36px; z-index:46; transform-style:preserve-3d; overflow:hidden; }
+.inner-shadow{ position:absolute; inset:0;border-radius:16px;pointer-events:none;background: linear-gradient(180deg, rgba(0,0,0,0.02), transparent 18%); z-index:40; }
+
+.seal{ position:absolute; right:28px; bottom:22px; width:96px;height:96px;border-radius:50%; background: radial-gradient(circle at 30% 28%, #ffd9a6,#ffc36a 28%, #b86ed6 72%); box-shadow:0 10px 34px rgba(184,91,118,0.12), inset 0 -12px 28px rgba(0,0,0,0.06); display:flex;align-items:center;justify-content:center;color:white;font-family:var(--hand);font-size:34px; cursor:pointer; z-index:90; transform-origin:center; transition: transform 260ms ease, opacity 260ms; }
+.seal:active{ transform:scale(0.98) }
+
+.letter{ position:relative; width:100%; height:100%; border-radius:12px; overflow:auto; padding:42px 48px; background:linear-gradient(180deg,#fffdf9,#fff6f3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); opacity:0; transform: translateY(18px) scale(.995) rotateX(6deg); transition:all 560ms cubic-bezier(.22,.9,.2,1); pointer-events:none; }
+.letter.visible{ opacity:1; transform: translateY(0) scale(1) rotateX(0); pointer-events:auto; }
+
+.head{ display:flex; align-items:center; justify-content:space-between; gap:18px }
+.meta{ font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em }
+.greeting{ font-family:var(--hand); font-size:46px; color:var(--accent); margin:6px 0 12px 0; line-height:1 }
+.content{ font-size:18px; line-height:1.75; color:var(--ink); max-height:56vh; overflow:auto; padding-right:8px; white-space:pre-wrap; text-align:left }
+.cursor{ display:inline-block; width:6px; background:var(--accent); margin-left:6px; animation: blink 1s steps(1) infinite; vertical-align:middle; height:1.15em; border-radius:2px }
+@keyframes blink{50%{opacity:0}}
+.signature{ display:flex; align-items:center; gap:12px; margin-top:18px }
+
+.kiss{ position:fixed; pointer-events:none; z-index:9999; will-change:transform,opacity; font-size:28px; display:inline-block; transform-origin:center center; }
+
+/* ====== TEDDY BEAR STYLES ====== */
+/* teddy container will be absolutely positioned inside letter for sensible start location */
+.teddy-wrap{ position:absolute; right:28px; bottom:84px; width:220px; height:220px; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:220; }
+.teddy{ width:140px; height:160px; position:relative; transform-origin:center bottom; opacity:0; transform: translateY(20px) scale(0.92); transition: opacity 280ms ease, transform 420ms cubic-bezier(.2,.9,.2,1); filter: drop-shadow(0 18px 40px rgba(0,0,0,0.12)); }
+/* head */
+.teddy .head{ width:78px; height:78px; background:linear-gradient(180deg,#f3d0a2,#f0b86b); border-radius:50%; position:absolute; top:4px; left:50%; transform:translateX(-50%); display:flex; align-items:center; justify-content:center; box-shadow: inset 0 -6px 12px rgba(0,0,0,0.06); }
+/* ears */
+.teddy .ear{ width:30px; height:30px; border-radius:50%; background:linear-gradient(180deg,#f3c689,#efb865); position:absolute; top:-4px; box-shadow: inset 0 -4px 8px rgba(0,0,0,0.06); }
+.teddy .ear.left{ left:12px } .teddy .ear.right{ right:12px }
+/* face features (eyes & nose) */
+.teddy .eye{ width:8px; height:8px; background:#2a1f1a; border-radius:50%; position:absolute; top:34px; }
+.teddy .eye.left{ left:30px } .teddy .eye.right{ right:30px }
+.teddy .nose{ width:16px; height:12px; background:#3a2922; border-radius:10px; position:absolute; top:46px; left:50%; transform:translateX(-50%); }
+/* body */
+.teddy .body{ width:110px; height:120px; background:linear-gradient(180deg,#f5cfa0,#f0b86b); border-radius:48px; position:absolute; bottom:0; left:50%; transform:translateX(-50%); box-shadow: inset 0 -10px 18px rgba(0,0,0,0.06); display:flex; align-items:center; justify-content:center; }
+/* arms that will rotate to hug */
+.teddy .arm{ width:36px; height:72px; background:linear-gradient(180deg,#f3c689,#efb865); border-radius:20px; position:absolute; top:58px; box-shadow: inset 0 -6px 12px rgba(0,0,0,0.06); transform-origin: top center; }
+/* position arms left & right */
+.teddy .arm.left{ left:18px; transform: rotate(-22deg); }
+.teddy .arm.right{ right:18px; transform: rotate(22deg); }
+
+/* leg (subtle) */
+.teddy .leg{ width:36px; height:28px; background:linear-gradient(180deg,#f3c689,#efb865); border-radius:18px; position:absolute; bottom:-6px; left:calc(50% - 40px); box-shadow: inset 0 -6px 12px rgba(0,0,0,0.06); }
+.teddy .leg.right{ left: calc(50% + 4px); }
+
+/* breathing + head tilt */
+@keyframes teddy-breathe { 0%{ transform: translateY(0) scale(1) } 50%{ transform: translateY(-4px) scale(1.02) } 100%{ transform: translateY(0) scale(1) } }
+@keyframes teddy-head-tilt { 0%{ transform: rotate(-2deg) } 50%{ transform: rotate(4deg) } 100%{ transform: rotate(-2deg) } }
+
+/* arms-wrap animation (realistic teddy wrapping) */
+@keyframes arms-wrap-left { 0%{ transform: rotate(-22deg) translateY(0) } 30%{ transform: rotate(-8deg) translateY(-6px) } 60%{ transform: rotate(-42deg) translateY(-18px) } 100%{ transform: rotate(-56deg) translateY(-22px) } }
+@keyframes arms-wrap-right { 0%{ transform: rotate(22deg) translateY(0) } 30%{ transform: rotate(8deg) translateY(-6px) } 60%{ transform: rotate(42deg) translateY(-18px) } 100%{ transform: rotate(56deg) translateY(-22px) } }
+
+/* active teddy state */
+.teddy.show{ opacity:1; transform: translateY(0) scale(1); animation: teddy-breathe 2200ms ease-in-out infinite; }
+.teddy.hugging .arm.left{ animation: arms-wrap-left 950ms ease-in-out forwards; }
+.teddy.hugging .arm.right{ animation: arms-wrap-right 950ms ease-in-out forwards; }
+.teddy.hugging .head{ animation: teddy-head-tilt 1200ms ease-in-out 1; }
+
+/* subtle cheek blush (pseudo) */
+.teddy .cheek{ width:14px; height:10px; background: rgba(255,160,140,0.18); border-radius:8px; position:absolute; top:46px; }
+.teddy .cheek.left{ left:16px; } .teddy .cheek.right{ right:16px; }
+
+/* small utilities */
+.hidden{ display:none !important; }
+
+@media (max-width:640px){ .greeting{ font-size:36px } .seal{ width:78px; height:78px; right:14px; bottom:12px } .wrap{padding:10px} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="stage" aria-hidden="false">
+    <div class="envelope closed" id="envelope" role="region" aria-label="Sealed envelope. Tap to open.">
+      <div class="flap" id="flap" aria-hidden="true" title="Tap to open"></div>
+      <div class="inner-shadow" aria-hidden="true"></div>
+      <div class="body">
+        <div class="letter" id="letter" aria-label="Love letter content">
+          <div class="head">
+            <div>
+              <div class="meta">To the one who makes mornings sweeter — Today</div>
+              <h1 class="greeting" id="greeting">Hiiiii… En Uyirey</h1>
+            </div>
+            <div style="text-align:right; min-width:160px">
+              <div style="font-size:13px;color:var(--muted);">Morning • Sweet Surprise</div>
+              <div style="font-size:13px;color:var(--muted); margin-top:8px">Status: <span id="statusSmall">Sealed</span></div>
+            </div>
+          </div>
+
+          <div class="content" id="content" tabindex="0" aria-live="polite" aria-atomic="true">
+            <span id="messageSpan" aria-hidden="false"></span><span class="cursor" id="cursor" aria-hidden="false"></span>
+          </div>
+
+          <div class="signature">
+            <div style="font-family:var(--hand); font-size:28px; color:var(--accent-2)">— Kanmani ❤️</div>
+            <div style="font-size:13px;color:var(--muted)">your silly, endless love</div>
+          </div>
+
+          <!-- T E D D Y  (initially hidden) -->
+          <div class="teddy-wrap" id="teddyWrap" aria-hidden="true" style="display:none">
+            <div class="teddy" id="teddy">
+              <div class="head">
+                <div class="ear left"></div>
+                <div class="ear right"></div>
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="cheek left"></div>
+                <div class="cheek right"></div>
+                <div class="nose"></div>
+              </div>
+              <div class="body"></div>
+              <div class="arm left"></div>
+              <div class="arm right"></div>
+              <div class="leg left"></div>
+              <div class="leg right"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="seal" id="seal" role="button" aria-pressed="false" aria-label="Wax seal — tap to open">
+        <span class="wax">✺</span>
+      </div>
+
+      <div class="hint" id="hint" style="bottom:-36px">Tap the envelope to open</div>
+      <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+
+<canvas id="confettiCanvas" style="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9998"></canvas>
+
+<script>
+/* Keep exact message unchanged */
+const exactMessage = `hiiiiiiiiiiiiiii en uyirey , enaku una romba romba romba pudikum indha ulagathulaye i liking you much uhhh , you may me the happiest , strongest in the world, i loooovesssuh you how you talk , how you text , howww cute you send memmes , the thought process of the meme, the way you explained me about your land vanguna process in voice note , you cute kudumbi ,i loveeeeee how you send videoes inbetween of yourself and whats hapening in your home , i love how you watch with your mom and dad listen to music with them , my cutie putieee muchkin pie , i looove you thangmeyyy, i would should could alwaysssssssssssssss will choose youuuuuuuuu , thankssss universeeeeeeeeeeee , you make me the happist little toddler on earth`;
+
+/* DOM refs */
+const $ = id => document.getElementById(id);
+const envelope = $('envelope'), flap = $('flap'), letter = $('letter'), seal = $('seal');
+const messageSpan = $('messageSpan'), cursor = $('cursor'), statusSmall = $('statusSmall');
+const teddyWrap = $('teddyWrap'), teddy = $('teddy'), rapBraid = null; // braid not used here directly
+const confettiCanvas = $('confettiCanvas'), confettiCtx = confettiCanvas.getContext('2d');
+
+/* state */
+let isOpen = false, charIndex = 0, typingTimer = null;
+const TYPING_SPEED_MS = 120;
+let audioCtx = null, audioAllowed = false;
+
+/* audio helpers */
+function ensureAudio(){
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  audioAllowed = true;
+  return audioCtx;
+}
+function softSmoochSound(){
+  try{
+    const ctx = ensureAudio();
+    const now = ctx.currentTime;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(520, now);
+    g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.06, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+    o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.28);
+    const o2 = ctx.createOscillator(), g2 = ctx.createGain();
+    o2.type='triangle'; o2.frequency.setValueAtTime(760, now + 0.02); g2.gain.setValueAtTime(0.0001, now + 0.02); g2.gain.linearRampToValueAtTime(0.04, now + 0.04); g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+    o2.connect(g2); g2.connect(ctx.destination); o2.start(now + 0.02); o2.stop(now + 0.36);
+  }catch(e){}
+}
+function playChime(){
+  try{
+    const ctx = ensureAudio(); const now = ctx.currentTime;
+    [880,1046,1318].forEach((f,i)=>{ const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.setValueAtTime(f, now + i*0.05); g.gain.setValueAtTime(0.0001, now + i*0.05); g.gain.exponentialRampToValueAtTime(0.06, now + i*0.05 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + i*0.05 + 0.34); o.connect(g); g.connect(ctx.destination); o.start(now + i*0.05); o.stop(now + i*0.05 + 0.38); });
+  }catch(e){}
+}
+
+/* confetti canvas */
+function resizeCanvas(){ confettiCanvas.width = window.innerWidth * devicePixelRatio; confettiCanvas.height = window.innerHeight * devicePixelRatio; confettiCanvas.style.width = window.innerWidth + 'px'; confettiCanvas.style.height = window.innerHeight + 'px'; confettiCtx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+
+/* simple confetti reused from previous script */
+(function miniConfetti(){
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  let pieces = [], loop = null;
+  function spawn(amount=40){
+    const w = window.innerWidth, h = window.innerHeight;
+    for(let i=0;i<amount;i++){
+      pieces.push({ x: Math.random()*w, y: -Math.random()*60, size: Math.random()*8 + 6, fall: Math.random()*3 + 2, tilt: Math.random()*Math.PI, color: pick(['#ffd1dc','#ffb6c1','#f7c6d3','#7b4bd6','#ffd37a','#fff0d6']), rotate: Math.random()*360 });
+    }
+    if(!loop) loop = requestAnimationFrame(run);
+  }
+  function run(){
+    confettiCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
+    for(let i=pieces.length-1;i>=0;i--){
+      const p = pieces[i];
+      p.y += p.fall;
+      p.x += Math.sin(p.tilt)*0.6;
+      p.tilt += 0.05;
+      p.rotate += 2;
+      confettiCtx.save();
+      confettiCtx.translate(p.x,p.y);
+      confettiCtx.rotate(p.rotate*Math.PI/180);
+      confettiCtx.fillStyle = p.color;
+      confettiCtx.fillRect(-p.size/2, -p.size/2, p.size, p.size*1.6);
+      confettiCtx.restore();
+      if(p.y > window.innerHeight + 80) pieces.splice(i,1);
+    }
+    if(pieces.length>0) loop = requestAnimationFrame(run);
+    else { cancelAnimationFrame(loop); loop=null; confettiCtx.clearRect(0,0,window.innerWidth,window.innerHeight); }
+  }
+  window._confettiSpawn = spawn;
+})();
+
+/* typing */
+function revealNextChar(){ if(charIndex >= exactMessage.length) return; messageSpan.textContent += exactMessage.charAt(charIndex); charIndex++; contentScroll(); if(charIndex >= exactMessage.length){ clearInterval(typingTimer); typingTimer=null; cursor.style.display='none'; // after message finished spawn kisses + confetti and chime
+    spawnCurvedKisses(12); playChime(); window._confettiSpawn(36); } }
+function startTyping(){ clearInterval(typingTimer); if(charIndex >= exactMessage.length){ cursor.style.display='none'; return; } typingTimer = setInterval(revealNextChar, TYPING_SPEED_MS); }
+function revealAllInstant(){ clearInterval(typingTimer); typingTimer=null; messageSpan.textContent = exactMessage; charIndex = exactMessage.length; cursor.style.display='none'; spawnCurvedKisses(12); playChime(); window._confettiSpawn(36); }
+function contentScroll(){ const contentEl = $('content'); contentEl.scrollTop = contentEl.scrollHeight; }
+
+/* envelope open/close */
+function setStatus(t){ if(statusSmall) statusSmall.textContent = t; }
+function openEnvelope(){
+  if(isOpen) return; isOpen = true; setStatus('Opening…'); try{ ensureAudio(); }catch(e){} flap.style.transform='rotateX(-180deg)'; seal.style.transform='scale(0.42) translateY(16px)'; seal.style.opacity='0.96';
+  setTimeout(()=>{ letter.classList.add('visible'); setStatus('Opened'); messageSpan.textContent=''; charIndex=0; cursor.style.display='inline-block'; startTyping(); spawnCurvedKisses(8); window._confettiSpawn(18); }, 420);
+}
+function closeEnvelope(){ if(!isOpen) return; isOpen=false; setStatus('Sealing'); letter.classList.remove('visible'); flap.style.transform='rotateX(0deg)'; seal.style.transform='scale(1) translateY(0)'; seal.style.opacity='1'; clearInterval(typingTimer); typingTimer=null; charIndex=0; messageSpan.textContent=''; cursor.style.display='inline-block'; setTimeout(()=> setStatus('Sealed'), 600); }
+
+envelope.addEventListener('click', ()=> openEnvelope());
+seal.addEventListener('click', ()=>{ if(!isOpen) openEnvelope(); else { spawnCurvedKisses(4); if(audioAllowed) softSmoochSound(); else try{ ensureAudio(); softSmoochSound(); }catch(e){} }});
+document.addEventListener('keydown', e=>{ if(e.key==='Enter') openEnvelope(); if(e.key==='Escape') closeEnvelope(); });
+
+/* ---------------- CURVED KISSES (same as before) ---------------- */
+function cubicBezierPoint(t,p0,p1,p2,p3){
+  const u = 1 - t, tt = t*t, uu = u*u, uuu = uu*u, ttt = tt*t;
+  const x = uuu*p0.x + 3*uu*t*p1.x + 3*u*tt*p2.x + ttt*p3.x;
+  const y = uuu*p0.y + 3*uu*t*p1.y + 3*u*tt*p2.y + ttt*p3.y;
+  return {x,y};
+}
+function spawnCurvedKisses(n=6){ for(let i=0;i<n;i++) createCurvedKiss(); }
+function createCurvedKiss(){
+  const kiss = document.createElement('div'); kiss.className='kiss'; kiss.textContent='💋';
+  const size = 18 + Math.random()*28; kiss.style.fontSize = size+'px';
+  document.body.appendChild(kiss);
+  const letterRect = letter.getBoundingClientRect();
+  const start = { x: letterRect.left + letterRect.width*(0.5 + (Math.random()*0.24 - 0.12)), y: letterRect.top + letterRect.height*0.2 + (Math.random()*40 - 20) };
+  const end = { x: window.innerWidth * (0.05 + Math.random()*0.9), y: -100 - Math.random()*240 };
+  const cp1 = { x: start.x + (Math.random()*220 - 110), y: start.y - (50 + Math.random()*160) };
+  const cp2 = { x: end.x + (Math.random()*220 - 110), y: end.y + (120 + Math.random()*100) };
+  kiss.style.left = start.x + 'px'; kiss.style.top = start.y + 'px'; kiss.style.opacity='0'; kiss.style.transform = `translate(-50%,-50%) scale(0.92)`;
+  const duration = 3000 + Math.random()*2600; const rotate = (Math.random()*80 - 40); const startTime = performance.now();
+  requestAnimationFrame(()=>{ kiss.style.transition='opacity 220ms ease, transform 220ms ease'; kiss.style.opacity='1'; kiss.style.transform=`translate(-50%,-50%) scale(1)`; });
+  if(audioAllowed) softSmoochSound(); else try{ ensureAudio(); softSmoochSound(); }catch(e){}
+  function frame(now){
+    const t = Math.min(1, (now - startTime)/duration);
+    const p = cubicBezierPoint(t, start, cp1, cp2, end);
+    kiss.style.left = p.x + 'px'; kiss.style.top = p.y + 'px';
+    kiss.style.transform = `translate(-50%,-50%) rotate(${rotate * t}deg) scale(${1 - 0.06*t})`;
+    if(t > 0.82) kiss.style.opacity = String(Math.max(0.02, 1 - (t - 0.82)/0.18));
+    if(t < 1) requestAnimationFrame(frame); else try{ kiss.remove(); }catch(e){}
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------------- TEDDY-HUG FLOW ----------------
+   - show teddy element
+   - teddy appears, breathes, arms animate to wrap (realistic arms-wrap keyframes)
+   - play chime & soft smooch, spawn kisses halfway and on completion
+*/
+function performTeddyHug(){
+  // show teddy container
+  teddyWrap.style.display = 'block';
+  teddyWrap.setAttribute('aria-hidden','false');
+  // ensure visible with class
+  requestAnimationFrame(()=>{ teddy.classList.add('show'); });
+  // small pop & breathe already via .show animation
+  // after a moment, trigger hug arms animation
+  setTimeout(()=> {
+    teddy.classList.add('hugging');
+    // play chime once when arms start wrapping
+    if(audioAllowed) playChime(); else try{ ensureAudio(); playChime(); }catch(e){}
+    // spawn kisses mid-wrap
+    setTimeout(()=> spawnCurvedKisses(6), 620);
+    // soft smooch near completion
+    setTimeout(()=> { if(audioAllowed) softSmoochSound(); else try{ ensureAudio(); softSmoochSound(); }catch(e){} }, 820);
+    // after hug duration, unwind & hide teddy
+    setTimeout(()=> {
+      teddy.classList.remove('hugging');
+      // small gentle scale pop & fade
+      teddy.classList.remove('show');
+      setTimeout(()=> { teddyWrap.style.display='none'; teddyWrap.setAttribute('aria-hidden','true'); spawnCurvedKisses(8); window._confettiSpawn(26); }, 420);
+    }, 5000); // keep 5s hug
+  }, 240);
+}
+
+/* ---------------- small UI to trigger teddy hug (kept as before) ---------------
+   we add two minimal action buttons appended inside letter (hug and kiss).
+   The hug button calls performTeddyHug()
+*/
+(function wireMiniControls(){
+  const btnWrap = document.createElement('div'); btnWrap.style.position='absolute'; btnWrap.style.right='24px'; btnWrap.style.bottom='18px'; btnWrap.style.display='flex'; btnWrap.style.flexDirection='column'; btnWrap.style.gap='8px'; btnWrap.style.zIndex = 230;
+  const hugBtn = document.createElement('button'); hugBtn.textContent='Imagined Hug (5s)'; styleAction(hugBtn);
+  const kissBtn = document.createElement('button'); kissBtn.textContent='Give Kiss 💋'; styleAction(kissBtn);
+  btnWrap.appendChild(hugBtn); btnWrap.appendChild(kissBtn); letter.appendChild(btnWrap);
+
+  function styleAction(b){
+    b.style.padding='8px 12px'; b.style.borderRadius='12px'; b.style.border='none'; b.style.cursor='pointer'; b.style.fontWeight='700';
+    b.style.background='linear-gradient(180deg,var(--accent),#6a3ec8)'; b.style.color='white';
+  }
+
+  hugBtn.addEventListener('click', ()=>{
+    // first user gesture should allow audio; ensureAudio if possible
+    try{ ensureAudio(); }catch(e){}
+    performTeddyHug();
+  });
+
+  kissBtn.addEventListener('click', ()=>{
+    try{ ensureAudio(); }catch(e){}
+    spawnCurvedKisses(8);
+    if(audioAllowed) softSmoochSound(); else try{ ensureAudio(); softSmoochSound(); }catch(e){}
+    window._confettiSpawn(12);
+  });
+
+  // simple keyboard shortcuts
+  document.addEventListener('keydown', e=>{ if(e.key==='h') hugBtn.click(); if(e.key==='k') kissBtn.click(); });
+})();
+
+/* small initialization: seal hint & tiny confetti */
+(function init(){
+  seal.animate([{transform:'scale(.98)'},{transform:'scale(1.06)'},{transform:'scale(1)'}], {duration:1400});
+  setTimeout(()=> window._confettiSpawn(8), 900);
+})();
+
+/* expose some functions for debugging */
+window.performTeddyHug = performTeddyHug;
+window.spawnCurvedKisses = spawnCurvedKisses;
+
+</script>
+
+</body>
+</html>
